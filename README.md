@@ -10,6 +10,8 @@ O Checklist Dinâmico de Conformidade NR17 é uma aplicação leve que roda dire
 
 Ela foi elaborada para estudos, simulações e prática acadêmica, e disponibilizada gratuitamente pelo Prof. Thiago Moreno para colegas e estudantes que precisam desenvolver análises de conformidade com os itens da NR17 (atualizada pela Portaria MTP nº 423/2021 e alterações correlatas), além de servir de inspiração para que profissionais e alunos construam suas próprias ferramentas digitais em Segurança e Saúde no Trabalho (SST).
 
+Acesse a ferramenta pelo link: https://thiagoarjonamoreno.github.io/checklist_NR17/
+
 [] AVISO LEGAL E TÉCNICO -- IMPORTANTE!
 
 Não é uma AEP e muito menos uma AET completa: esta ferramenta funciona exclusivamente como um roteiro de verificação de conformidade normativa e apoio didático. Ela não substitui a Avaliação Ergonômica Preliminar (AEP) formal nem a Análise Ergonômica do Trabalho (AET), que exigem observação da atividade real, escuta dos trabalhadores, métodos específicos e responsabilidade técnica legalmente habilitada.
