@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklist Dinâmico de Conformidade NR-17 — Ergonomia | Prof. Thiago Moreno</title>
+  
+  <style>
+    /* =====================================================================
+    Seja bem vindo ao nosso código fonte do checklist. Essa é uma ação educacional, utilizada nas aulas do Professor Thiago Moreno, para melhorar o aprendizado de alunos e colegas nas ações de reconhecimento de conformidade com a NR17. 
+    PALETA E VARIÁVEIS (Amarelo, Cinzas e Branco + Semânticas Sutis) 
+       ===================================================================== */
+    :root {
+      --yellow-50: #fefce8;
+      --yellow-100: #fef9c3;
+      --yellow-200: #fef08a;
+      --yellow-400: #facc15;
+      --yellow-500: #eab308;
+      --yellow-600: #ca8a04;
+      --yellow-700: #a16207;
+
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+      --white: #ffffff;
+
+      /* Cores semânticas sutis */
+      --green-bg: #ecfdf5;
+      --green-bd: #10b981;
+      --green-tx: #065f46;
+
+      --amber-bg: #fffbeb;
+      --amber-bd: #f59e0b;
+      --amber-tx: #92400e;
+
+      --red-bg: #fef2f2;
+      --red-bd: #ef4444;
+      --red-tx: #991b1b;
+
+      --blue-bg: #eff6ff;
+      --blue-bd: #3b82f6;
+      --blue-tx: #1e40af;
+
+      --slate-bg: #f3f4f6;
+      --slate-bd: #9ca3af;
+      --slate-tx: #374151;
+
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(17, 24, 39, 0.08), 0 1px 2px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 4px 12px rgba(17, 24, 39, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--gray-100);
+      color: var(--gray-800);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =====================================================================
+       LAYOUT GERAL & TOPO FIXO
+       ===================================================================== */
+    .topbar {
+      background: var(--gray-900);
+      color: var(--white);
+      border-bottom: 4px solid var(--yellow-400);
+      padding: 14px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: var(--yellow-400);
+      color: var(--gray-900);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--gray-300);
+      margin-top: 2px;
+    }
+
+    .brand p strong {
+      color: var(--yellow-400);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-yellow {
+      background: var(--yellow-400);
+      color: var(--gray-900);
+      border-color: var(--yellow-500);
+    }
+    .btn-yellow:hover { background: var(--yellow-500); }
+
+    .btn-dark {
+      background: var(--gray-700);
+      color: var(--white);
+      border-color: var(--gray-600);
+    }
+    .btn-dark:hover { background: var(--gray-600); }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--gray-700);
+      border-color: var(--gray-300);
+    }
+    .btn-outline:hover { background: var(--gray-50); border-color: var(--gray-400); }
+
+    .btn-danger {
+      background: var(--red-bg);
+      color: var(--red-tx);
+      border-color: #fecaca;
+    }
+    .btn-danger:hover { background: #fee2e2; }
+
+    /* Barra Sticky de Aderência */
+    .sticky-metrics {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--gray-200);
+      box-shadow: var(--shadow);
+      padding: 10px 20px;
+    }
+
+    .sticky-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .adherence-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .adherence-score {
+      font-size: 1.45rem;
+      font-weight: 800;
+      min-width: 66px;
+      text-align: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--gray-200);
+      background: var(--gray-50);
+    }
+
+    .adherence-bar-wrap {
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .adherence-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--gray-200);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+
+    .counters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .counter-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--gray-200);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pill-c { background: var(--green-bg); color: var(--green-tx); border-color: #a7f3d0; }
+    .pill-pc { background: var(--amber-bg); color: var(--amber-tx); border-color: #fde68a; }
+    .pill-nc { background: var(--red-bg); color: var(--red-tx); border-color: #fecaca; }
+    .pill-per { background: var(--blue-bg); color: var(--blue-tx); border-color: #bfdbfe; }
+    .pill-na { background: var(--slate-bg); color: var(--slate-tx); border-color: var(--gray-300); }
+
+    /* Container Principal */
+    .container {
+      max-width: 1220px;
+      margin: 20px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-accent {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--yellow-500);
+      display: inline-block;
+    }
+
+    /* Aviso Técnico Médico */
+    .medical-notice {
+      background: var(--yellow-50);
+      border: 1px solid var(--yellow-400);
+      border-left: 5px solid var(--yellow-500);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-top: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--gray-800);
+    }
+
+    /* Formulário */
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gray-700);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      color: var(--gray-800);
+      background: var(--white);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--yellow-500);
+      box-shadow: 0 0 0 3px var(--yellow-100);
+    }
+
+    /* Triagem de Módulos */
+    .triage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .triage-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      background: var(--gray-50);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .triage-item:hover {
+      border-color: var(--yellow-400);
+      background: var(--yellow-50);
+    }
+
+    .triage-item.active {
+      border-color: var(--yellow-500);
+      background: var(--yellow-50);
+    }
+
+    .triage-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--yellow-600);
+      cursor: pointer;
+    }
+
+    .triage-text strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--gray-900);
+    }
+
+    .triage-text span {
+      font-size: 0.75rem;
+      color: var(--gray-500);
+    }
+
+    /* Guias Visuais SVG */
+    .svg-guide-box {
+      margin-bottom: 16px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--gray-50);
+    }
+
+    .svg-guide-toggle {
+      width: 100%;
+      background: var(--yellow-50);
+      border: none;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .svg-guide-toggle:hover {
+      background: var(--yellow-100);
+    }
+
+    .svg-guide-content {
+      display: none;
+      padding: 14px;
+      background: var(--white);
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .svg-guide-content.open {
+      display: block;
+    }
+
+    .svg-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .svg-figure {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      background: var(--gray-50);
+      text-align: center;
+    }
+
+    .svg-figure svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .svg-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--gray-600);
+      margin-top: 6px;
+    }
+
+    /* Categorias e Itens do Checklist */
+    .category-section {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .category-header {
+      background: var(--gray-800);
+      color: var(--white);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .category-header h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-num {
+      background: var(--yellow-400);
+      color: var(--gray-900);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .cat-badge {
+      font-size: 0.76rem;
+      background: var(--gray-700);
+      color: var(--gray-200);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .category-body {
+      padding: 16px 20px;
+    }
+
+    .category-desc {
+      font-size: 0.84rem;
+      color: var(--gray-600);
+      margin-bottom: 14px;
+    }
+
+    .check-item {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--white);
+      transition: border-color 0.15s ease;
+    }
+
+    .check-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-item.status-C { border-left: 5px solid var(--green-bd); }
+    .check-item.status-PC { border-left: 5px solid var(--amber-bd); }
+    .check-item.status-NC { border-left: 5px solid var(--red-bd); }
+    .check-item.status-PER { border-left: 5px solid var(--blue-bd); }
+    .check-item.status-NA { border-left: 5px solid var(--slate-bd); background: var(--gray-50); }
+
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .item-code {
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--gray-100);
+      color: var(--gray-800);
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--gray-300);
+    }
+
+    .item-ref {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--yellow-700);
+      background: var(--yellow-50);
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--yellow-200);
+    }
+
+    .item-dup-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--gray-600);
+      background: var(--gray-100);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px dashed var(--gray-400);
+    }
+
+    .item-actions {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--gray-300);
+      background: var(--gray-50);
+      color: var(--gray-700);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .btn-mini:hover {
+      background: var(--yellow-50);
+      border-color: var(--yellow-400);
+      color: var(--gray-900);
+    }
+
+    .btn-mini-danger {
+      background: var(--red-bg);
+      border-color: #fecaca;
+      color: var(--red-tx);
+    }
+
+    .btn-mini-danger:hover {
+      background: #fee2e2;
+      border-color: var(--red-bd);
+    }
+
+    .source-field {
+      margin-top: 10px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .source-field label {
+      display: block;
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+
+    .source-field input {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--gray-300);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: var(--gray-800);
+      background: var(--white);
+    }
+
+    .source-field input:focus {
+      outline: none;
+      border-color: var(--yellow-500);
+      box-shadow: 0 0 0 2px var(--yellow-100);
+    }
+
+    .item-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--gray-900);
+      margin-bottom: 4px;
+    }
+
+    .item-tip {
+      font-size: 0.79rem;
+      color: var(--gray-500);
+    }
+
+    /* Botões de Status */
+    .status-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .st-btn {
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid var(--gray-300);
+      background: var(--white);
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .st-btn:hover {
+      background: var(--gray-100);
+    }
+
+    .st-btn.active-C { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-tx); }
+    .st-btn.active-PC { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-tx); }
+    .st-btn.active-NC { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-tx); }
+    .st-btn.active-PER { background: var(--blue-bg); border-color: var(--blue-bd); color: var(--blue-tx); }
+    .st-btn.active-NA { background: var(--slate-bg); border-color: var(--slate-bd); color: var(--slate-tx); }
+
+    /* Painéis Condicionais */
+    .item-detail-panel {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+    }
+
+    .panel-per {
+      background: var(--blue-bg);
+      border-color: #bfdbfe;
+    }
+
+    .panel-risk {
+      background: var(--gray-50);
+      border-color: var(--gray-300);
+    }
+
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .risk-box {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+
+    .risk-box-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--gray-700);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .inline-selects {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .inline-selects > div {
+      flex: 1;
+      min-width: 70px;
+    }
+
+    .inline-selects label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--gray-500);
+      margin-bottom: 2px;
+    }
+
+    .inline-selects select {
+      width: 100%;
+      padding: 6px;
+      border: 1px solid var(--gray-300);
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+
+    .risk-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .risk-baixo { background: var(--green-bg); color: var(--green-tx); }
+    .risk-moderado { background: var(--yellow-100); color: var(--yellow-700); }
+    .risk-alto { background: var(--amber-bg); color: var(--amber-tx); border: 1px solid #f59e0b; }
+    .risk-critico { background: var(--red-bg); color: var(--red-tx); border: 1px solid #ef4444; }
+
+    .mini-med-note {
+      font-size: 0.71rem;
+      color: var(--gray-500);
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    /* =====================================================================
+       VIEW DO RELATÓRIO FINAL (PDF / IMPRESSÃO)
+       ===================================================================== */
+    #report-view {
+      display: none;
+    }
+
+    .report-controls {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .report-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .report-filters label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .report-sheet {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .rep-header {
+      border-bottom: 3px solid var(--yellow-400);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .rep-header h2 {
+      font-size: 1.4rem;
+      color: var(--gray-900);
+    }
+
+    .rep-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 20px;
+      font-size: 0.84rem;
+    }
+
+    .rep-meta-grid strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--gray-500);
+    }
+
+    .rep-dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+
+    .gauge-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+    }
+
+    .cat-bars-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .cat-bar-row {
+      margin-bottom: 10px;
+    }
+    .cat-bar-row:last-child { margin-bottom: 0; }
+    .cat-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    /* Matriz de Calor 5x5 */
+    .heatmap-wrap {
+      overflow-x: auto;
+      margin: 14px 0 24px;
+    }
+
+    .heatmap {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 480px;
+      font-size: 0.75rem;
+    }
+
+    .heatmap th, .heatmap td {
+      border: 1px solid var(--white);
+      padding: 8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .heatmap th {
+      background: var(--gray-800);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .hm-cell {
+      height: 54px;
+      width: 18%;
+      font-weight: 700;
+      position: relative;
+    }
+    .hm-score {
+      position: absolute;
+      top: 3px;
+      right: 5px;
+      font-size: 0.65rem;
+      opacity: 0.65;
+    }
+    .hm-chip {
+      display: inline-block;
+      background: rgba(255,255,255,0.92);
+      color: var(--gray-900);
+      border: 1px solid rgba(0,0,0,0.15);
+      border-radius: 4px;
+      padding: 1px 5px;
+      margin: 1px;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .hm-green { background: #d1fae5; color: #065f46; }
+    .hm-yellow { background: #fef08a; color: #854d0e; }
+    .hm-amber { background: #fed7aa; color: #9a3412; }
+    .hm-red { background: #fecaca; color: #991b1b; }
+
+    /* Tabelas do Relatório */
+    .rep-section-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      border-left: 4px solid var(--yellow-500);
+      padding-left: 10px;
+      margin: 22px 0 12px;
+    }
+
+    .rep-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-bottom: 16px;
+    }
+
+    .rep-table th {
+      background: var(--gray-100);
+      color: var(--gray-800);
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--gray-300);
+      font-weight: 700;
+    }
+
+    .rep-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--gray-200);
+      vertical-align: top;
+    }
+
+    .urgency-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .urg-alta { background: #fee2e2; color: #991b1b; }
+    .urg-media { background: #fef3c7; color: #92400e; }
+    .urg-baixa { background: #e0f2fe; color: #075985; }
+
+    .site-footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      border-top: 1px solid var(--gray-200);
+      margin-top: 32px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--gray-900);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-left: 4px solid var(--yellow-400);
+      box-shadow: var(--shadow-md);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    /* =====================================================================
+       REGRAS DE IMPRESSÃO (PDF LIMPO)
+       ===================================================================== */
+    @media print {
+      body { background: #fff !important; }
+      .no-print, .topbar, .sticky-metrics, .report-controls, #app-view, .toast {
+        display: none !important;
+      }
+      #report-view { display: block !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .report-sheet { border: none; box-shadow: none; padding: 0; }
+      .rep-section-title { page-break-after: avoid; }
+      tr { page-break-inside: avoid; }
+      .heatmap-wrap { overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPO -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">NR-17</div>
+        <div>
+          <h1>Checklist Dinâmico de Conformidade NR-17 — Ergonomia</h1>
+          <p>Ação gratuita e de código livre (Licença MIT) do <strong>Prof. Thiago Moreno</strong> • Base: Portaria MTP nº 423/2021</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-dark" onclick="exportJSON()" title="Baixar backup JSON">Exportar JSON</button>
+        <label class="btn btn-dark" style="cursor:pointer;">
+          Importar JSON
+          <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importJSON(event)" />
+        </label>
+        <button class="btn btn-danger" onclick="clearAllData()">Limpar Dados</button>
+        <button class="btn btn-yellow" onclick="openReportView()">Gerar Relatório Final / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BARRA STICKY DE ADERÊNCIA -->
+  <div class="sticky-metrics no-print" id="sticky-bar">
+    <div class="sticky-inner">
+      <div class="adherence-box">
+        <div class="adherence-score" id="live-pct">0%</div>
+        <div class="adherence-bar-wrap">
+          <div class="adherence-label">
+            <span>Aderência à NR-17 (itens aplicáveis)</span>
+            <span id="live-risk-label" style="font-weight:800;">Sem dados</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="live-bar"></div>
+          </div>
+        </div>
+      </div>
+      <div class="counters">
+        <span class="counter-pill pill-c">C: <b id="cnt-c">0</b></span>
+        <span class="counter-pill pill-pc">PC: <b id="cnt-pc">0</b></span>
+        <span class="counter-pill pill-nc">NC: <b id="cnt-nc">0</b></span>
+        <span class="counter-pill pill-per">PER: <b id="cnt-per">0</b></span>
+        <span class="counter-pill pill-na">N/A: <b id="cnt-na">0</b></span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- ===============================================================
+         VIEW PRINCIPAL: PREENCHIMENTO DO CHECKLIST
+         =============================================================== -->
+    <div id="app-view">
+      <!-- 1. Identificação da Auditoria -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="dot-accent"></span> Identificação da Auditoria / Inspeção</div>
+          <span style="font-size:0.76rem; color:var(--gray-500);">Salvo automaticamente no navegador</span>
+        </div>
+        <div class="grid-form">
+          <div class="field">
+            <label for="meta-empresa">Empresa / Razão Social</label>
+            <input type="text" id="meta-empresa" placeholder="Ex.: Indústria Exemplo Ltda." oninput="saveMeta()" />
+          </div>
+          <div class="field">
+            <label for="meta-cnpj">CNPJ / Unidade</label>
+            <input type="text" id="meta-cnpj" placeholder="00.000.000/0001-00 • Matriz" oninput="saveMeta()" />
+          </div>
+          <div class="field">
+            <label for="meta-setor">Setor / GSE</label>
+            <input type="text" id="meta-setor" placeholder="Ex.: Administrativo / Expedição" oninput="saveMeta()" />
+          </div>
+          <div class="field">
+            <label for="meta-resp">Responsável Técnico</label>
+            <input type="text" id="meta-resp" placeholder="Nome / Registro (CREA, CRM, etc.)" oninput="saveMeta()" />
+          </div>
+          <div class="field">
+            <label for="meta-data">Data da Inspeção</label>
+            <input type="date" id="meta-data" oninput="saveMeta()" />
+          </div>
+          <div class="field">
+            <label for="meta-tipo">Tipo de Ação</label>
+            <select id="meta-tipo" onchange="saveMeta()">
+              <option value="Avaliação Ergonômica Preliminar (AEP)">AEP — Avaliação Ergonômica Preliminar</option>
+              <option value="Análise Ergonômica do Trabalho (AET)">AET — Análise Ergonômica do Trabalho</option>
+              <option value="Auditoria de Conformidade NR-17">Auditoria de Conformidade NR-17</option>
+              <option value="Inspeção Técnica de Ergonomia">Inspeção Técnica de Ergonomia</option>
+            </select>
+          </div>
+        </div>
+        <div class="medical-notice">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a16207" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;">
+            <path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          </svg>
+          <div>
+            <strong>Nota Técnica sobre Severidade:</strong> Um médico do trabalho sempre deverá ser consultado para auxiliar na indicação e validação da severidade dos riscos ergonômicos à saúde dos trabalhadores.
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Triagem Dinâmica de Módulos -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="dot-accent"></span> Triagem Dinâmica de Módulos (Generalista → Focado)</div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-outline" style="padding:4px 10px; font-size:0.76rem;" onclick="toggleAllModules(true)">Marcar Todos</button>
+            <button class="btn btn-outline" style="padding:4px 10px; font-size:0.76rem;" onclick="toggleAllModules(false)">Apenas Módulo 1</button>
+          </div>
+        </div>
+        <p style="font-size:0.83rem; color:var(--gray-600); margin-bottom:12px;">
+          Ative apenas as categorias aplicáveis ao local avaliado para deixar o preenchimento mais rápido e focado.
+        </p>
+        <div class="triage-grid" id="triage-container"></div>
+      </section>
+
+      <!-- 3. Container Dinâmico das Categorias e Itens -->
+      <div id="checklist-container"></div>
+    </div>
+
+    <!-- ===============================================================
+         VIEW DO RELATÓRIO FINAL (PDF / IMPRESSÃO)
+         =============================================================== -->
+    <div id="report-view">
+      <div class="report-controls no-print">
+        <div class="report-filters">
+          <span style="color:var(--gray-500); text-transform:uppercase; font-size:0.72rem;">Exibir no Relatório:</span>
+          <label><input type="checkbox" id="flt-nc" checked onchange="renderReport()" /> Não Conformes (NC)</label>
+          <label><input type="checkbox" id="flt-pc" checked onchange="renderReport()" /> Parcialmente (PC)</label>
+          <label><input type="checkbox" id="flt-per" checked onchange="renderReport()" /> Pericialmente (PER)</label>
+          <label><input type="checkbox" id="flt-c" onchange="renderReport()" /> Conformes (C)</label>
+          <label><input type="checkbox" id="flt-na" onchange="renderReport()" /> N/A</label>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline" onclick="closeReportView()">← Voltar ao Checklist</button>
+          <button class="btn btn-yellow" onclick="window.print()">Imprimir / Salvar PDF</button>
+        </div>
+      </div>
+
+      <div class="report-sheet" id="report-content"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    Ferramenta gratuita e de código livre (Licença MIT) — Ação do <strong>Prof. Thiago Moreno</strong> | Em conformidade com a NR-17 (Portaria MTP nº 423/2021).
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       BASE DE DADOS COMPLETA DO CHECKLIST NR-17 (9 CATEGORIAS, 90 ITENS)
+       ===================================================================== */
+    const CATEGORIES = [
+      {
+        id: 1,
+        title: "Gestão Ergonômica, AEP, AET e PGR",
+        ref: "NR-17.3 / NR-01",
+        desc: "A gestão da ergonomia exige avaliação contínua e integração dos resultados da AEP/AET ao Inventário de Riscos e Plano de Ação do PGR.",
+        recommended: true,
+        items: [
+          { code: "1.1", ref: "NR-17.3.1", text: "A organização realiza a Avaliação Ergonômica Preliminar (AEP) das situações de trabalho que demandam adaptação às características psicofisiológicas dos trabalhadores?", tip: "Verificação dos registros da AEP e mapeamento de perigos por posto de trabalho." },
+          { code: "1.2", ref: "NR-17.3.1.1", text: "A AEP utiliza abordagens qualitativas, semiquantitativas ou quantitativas adequadas ao nível de risco e aos requisitos legais para identificação dos perigos ergonômicos?", tip: "Análise das metodologias aplicadas na identificação dos perigos ergonômicos." },
+          { code: "1.3", ref: "NR-17.3.1.2.1", text: "A Avaliação Ergonômica Preliminar (AEP) encontra-se devidamente registrada por escrito e disponível na organização?", tip: "Checagem da documentação física ou digital arquivada no estabelecimento." },
+          { code: "1.4", ref: 'NR-17.3.2 "a"/"b"', text: "É realizada a Análise Ergonômica do Trabalho (AET) quando identificada a necessidade de aprofundamento ou insuficiência das medidas preventivas adotadas na AEP?", tip: "Inspeção do relatório de AET para postos com riscos ergonômicos complexos." },
+          { code: "1.5", ref: 'NR-17.3.2 "c"/"d"', text: "É elaborada AET quando sugerida pelo acompanhamento de saúde dos trabalhadores no PCMSO ou quando indicada causa relacionada ao trabalho em acidentes/doenças no PGR?", tip: "Cruzamento com relatórios do PCMSO, ASOs, CATs emitidas e investigações de acidentes." },
+          { code: "1.6", ref: "NR-17.3.3", text: "A AET contempla todas as etapas obrigatórias: análise da demanda, funcionamento/processos, justificativa de métodos, diagnóstico, recomendações e restituição aos trabalhadores?", tip: "Auditoria do conteúdo técnico do documento final da AET." },
+          { code: "1.7", ref: "NR-17.3.4.1", text: "As Microempresas (ME) e Empresas de Pequeno Porte (EPP) de graus de risco 1 e 2 executam a AET sempre que indicadas pelo PCMSO ou por acidentes/doenças ocupacionais?", tip: "Verificação do enquadramento de porte e evidências de AET sob demanda." },
+          { code: "1.8", ref: "NR-17.3.5 / NR-01.5.4", text: "Os resultados da AEP e da AET estão devidamente integrados ao Inventário de Riscos do PGR (NR-01)?", tip: "Conferência das matrizes de risco do PGR e fatores biomecânicos/organizacionais." },
+          { code: "1.9", ref: "NR-17.3.6 / NR-01.5.5", text: "Foram previstos e implantados Planos de Ação no PGR para a execução das medidas preventivas da AEP e recomendações da AET, com prazos e responsáveis definidos?", tip: "Acompanhamento do cronograma de execução das ações no PGR." },
+          { code: "1.10", ref: "NR-17.3.7", text: "O relatório da AET é mantido arquivado e à disposição da fiscalização do trabalho pelo prazo mínimo de 20 (vinte) anos?", tip: "Verificação do histórico arquivado na empresa (físico ou eletrônico)." },
+          { code: "1.11", ref: "NR-17.3.8", text: "É garantida a efetiva participação e escuta dos trabalhadores durante todas as etapas da Avaliação Ergonômica Preliminar e da AET?", tip: "Entrevistas com empregados e registros de atas/questionários de escuta ativa." }
+        ]
+      },
+      {
+        id: 2,
+        title: "Organização do Trabalho, Ritmo e Pausas",
+        ref: "NR-17.4",
+        desc: "Estruturação de ritmos, metas, pausas e alternância postural para evitar sobrecarga física, postural e cognitiva.",
+        guide: "alternancia",
+        items: [
+          { code: "2.1", ref: "NR-17.4.1", text: "A organização do trabalho leva em consideração as normas de produção, modo operatório, exigência de tempo, ritmo de trabalho, conteúdo das tarefas e aspectos cognitivos?", tip: "Análise dos manuais de procedimentos operacionais e metas de produção." },
+          { code: "2.2", ref: "NR-17.4.2", text: "São adotadas medidas técnicas, organizacionais ou administrativas para eliminar ou reduzir a sobrecarga muscular estática ou dinâmica de tronco, pescoço, cabeça e membros?", tip: "Inspeção visual dos postos, tempos de ciclo e arranjo físico." },
+          { code: "2.3", ref: 'NR-17.4.3 "a"-"d"', text: "Existem medidas preventivas que impeçam a realização contínua e repetitiva de posturas extremas/nocivas, movimentos bruscos, uso excessivo de força ou alta frequência?", tip: "Observação direta dos movimentos operacionais e registros epidemiológicos." },
+          { code: "2.4", ref: 'NR-17.4.3 "e" / NR-09', text: "A exposição dos trabalhadores a vibrações ocupacionais é controlada conforme o Anexo I da NR-09, evitando comprometimento osteomuscular?", tip: "Laudos quantitativos de vibração de mãos e braços (VMB) e corpo inteiro (VCI)." },
+          { code: "2.5", ref: "NR-17.4.3.1", text: "São adotadas pausas para descanso (computadas como tempo de trabalho efetivo) e alternância de atividades com variação de grupos musculares e posturas?", tip: "Escalas de trabalho, matriz de rodízio de tarefas e registros de pausas." },
+          { code: "2.6", ref: "NR-17.4.3.2", text: "A introdução de pausas de descanso ocorre obrigatoriamente fora do posto de trabalho e sem que haja aumento da cadência ou cota individual de produção?", tip: "Verificação dos locais de descanso e controle de metas antes/após pausas." },
+          { code: "2.7", ref: "NR-17.4.3.3 / NR-24", text: "É assegurada a saída irrestrita dos postos de trabalho para satisfação das necessidades fisiológicas a qualquer momento da jornada, sem impedimentos ou punições?", tip: "Entrevistas com trabalhadores e regras de liberação de posto." },
+          { code: "2.8", ref: "NR-17.4.4", text: "Os sistemas de avaliação de desempenho para remuneração, prêmios ou vantagens consideram as repercussões sobre a saúde e não induzem ao excesso de ritmo?", tip: "Análise da política de cargos, salários, bônus e absenteísmo." },
+          { code: "2.9", ref: "NR-17.4.5", text: "Os postos de trabalho são concebidos levando em conta fatores organizacionais e ambientais, facilitando a livre alternância entre as posições sentada e em pé?", tip: "Avaliação do arranjo postural dos postos e presença de mobiliário ajustável." },
+          { code: "2.10", ref: "NR-17.4.6", text: "As dimensões dos espaços de trabalho e vias de circulação são suficientes para permitir movimentação corporal livre sem exigir posturas extremas ou forçadas?", tip: "Medição das distâncias entre máquinas, bancadas e passagens." },
+          { code: "2.11", ref: "NR-17.4.7 / 17.4.7.1", text: "Os superiores hierárquicos são formalmente orientados a manter diálogo aberto, clareza nas atribuições, apoio ao trabalho em equipe e tratamento justo/respeitoso?", tip: "Registros de treinamentos de liderança e pesquisas de clima (empresas >10 empregados)." }
+        ]
+      },
+      {
+        id: 3,
+        title: "Levantamento, Manuseio e Transporte de Cargas",
+        ref: "NR-17.5",
+        desc: "Controle rigoroso da movimentação manual de cargas, limites de alcance horizontal (60 cm), meios mecânicos e pausas.",
+        guide: "cargas",
+        items: [
+          { code: "3.1", ref: "NR-17.5.1", text: "É proibido exigir ou admitir o transporte manual de carga cujo peso possa comprometer a saúde ou segurança do trabalhador?", tip: "Pesagem das cargas manuseadas e verificação das fichas de procedimentos." },
+          { code: "3.2", ref: "NR-17.5.1.1", text: "Há redução obrigatória da carga máxima suportada quando o trabalho for executado por mulheres ou trabalhadores menores, nos termos da legislação?", tip: "Checagem das atribuições operacionais diferenciadas e proteção legal." },
+          { code: "3.3", ref: 'NR-17.5.2 "a"', text: "Os locais de pega e depósito de cargas são organizados de modo a evitar flexões, extensões, torções excessivas do tronco e rotações forçadas do corpo?", tip: "Medição das alturas de pega/deposição (entre joelhos e ombros)." },
+          { code: "3.4", ref: 'NR-17.5.2 "b"', text: "As cargas e equipamentos são posicionados o mais próximo possível do corpo do trabalhador, resguardando espaço livre suficiente para os pés?", tip: "Inspeção da área de aproximação aos paletes, prateleiras e bancadas." },
+          { code: "3.5", ref: "NR-17.5.2.1", text: "É respeitada a proibição de levantamento não eventual de cargas quando a distância de alcance horizontal da pega for superior a 60 cm em relação ao corpo?", tip: "Medição da distância horizontal entre a pega da carga e o corpo." },
+          { code: "3.6", ref: "NR-17.5.3", text: "O transporte e descarga por impulsão ou tração de carrinhos ou equipamentos mecânicos observam a força aplicada, frequência, pega e distância percorrida?", tip: "Testes de força com dinamômetro e conservação dos rodízios." },
+          { code: "3.7", ref: 'NR-17.5.4 "a"', text: "Na movimentação manual não eventual de cargas, são adotados meios técnicos facilitadores (guinchos, talhas, carrinhos, esteiras)?", tip: "Inventário de equipamentos mecânicos de auxílio à movimentação." },
+          { code: "3.8", ref: 'NR-17.5.4 "b"-"d"', text: "É realizada a adequação do peso, dimensões e formato das cargas, além da limitação da frequência de movimentos e redução das distâncias a percorrer?", tip: "Padronização de embalagens e distâncias de transporte interno." },
+          { code: "3.9", ref: 'NR-17.5.4 "e"', text: "Há alternância de atividades com tarefas sem movimentação de carga ou pausas suficientes em períodos não superiores a 2 horas contínuas?", tip: "Escalas de trabalho e programação do ciclo de movimentação." },
+          { code: "3.10", ref: "NR-17.5.5", text: "Todos os trabalhadores designados para a movimentação manual não eventual de cargas recebem instrução e treinamento prévio quanto aos métodos corretos?", tip: "Registros de treinamentos operacionais em biomecânica e levantamento seguro." }
+        ]
+      },
+      {
+        id: 4,
+        title: "Mobiliário e Concepção Postural",
+        ref: "NR-17.6",
+        desc: "Regulagens antropométricas, planos de trabalho, zonas de alcance, apoio para os pés e assentos adequados.",
+        guide: "mobiliario",
+        items: [
+          { code: "4.1", ref: "NR-17.6.1", text: "O conjunto do mobiliário apresenta regulagens em seus elementos principais permitindo a adaptação às características antropométricas dos trabalhadores?", tip: "Teste funcional dos mecanismos de regulagem de mesas, bancadas e cadeiras." },
+          { code: "4.2", ref: "NR-17.6.2", text: "Sempre que o trabalho puder ser executado alternando a posição sentada com a posição em pé, o posto de trabalho é planejado para favorecer a alternância?", tip: "Presença de mesas sit-stand ou bancadas altas com banquetas reguláveis." },
+          { code: "4.3", ref: 'NR-17.6.3 "a"-"c"', text: "Os planos de trabalho proporcionam postura adequada, boa visão e operação, com altura compatível e área posicionada na zona de alcance manual fácil?", tip: "Medição das zonas de alcance primária (fácil) e secundária (máxima)." },
+          { code: "4.4", ref: 'NR-17.6.3 "d"', text: "Existe espaço suficiente para pernas e pés na base do plano de trabalho sentado, permitindo aproximação e apoio completo da região plantar?", tip: "Medição da profundidade e largura livre sob a mesa." },
+          { code: "4.5", ref: 'NR-17.6.3 "e"', text: "No trabalho em pé, o plano de trabalho garante espaço suficiente para os pés na base, permitindo máxima aproximação à área de operação?", tip: "Inspeção do recuo na base de máquinas e bancadas." },
+          { code: "4.6", ref: "NR-17.6.4", text: "É fornecido apoio para os pés independente sempre que o trabalhador sentado não puder manter a planta dos pés totalmente apoiada no piso?", tip: "Presença de apoios de pé móveis com regulagem de inclinação." },
+          { code: "4.7", ref: "NR-17.6.5", text: "Os pedais e comandos de acionamento pelos pés possuem posicionamento, dimensões e força de acionamento que garantem fácil alcance e operação segura?", tip: "Avaliação do posicionamento dos pedais e ausência de torções." },
+          { code: "4.8", ref: "NR-17.6.6", text: "Os assentos possuem altura regulável acessível, pouca ou nenhuma conformação na base, borda frontal arredondada e encosto anatômico para apoio lombar?", tip: "Laudo técnico ou verificação física das especificações das cadeiras." },
+          { code: "4.9", ref: "NR-17.6.7", text: "Para as atividades realizadas exclusivamente em pé, são disponibilizados assentos com encosto em locais próximos para descanso durante as pausas?", tip: "Localização e quantidade de assentos de descanso disponíveis." }
+        ]
+      },
+      {
+        id: 5,
+        title: "Máquinas, Equipamentos e Ferramentas",
+        ref: "NR-17.7 / NR-12",
+        desc: "Interação ergonômica homem-máquina, telas, periféricos para notebooks e concepção segura de ferramentas manuais.",
+        items: [
+          { code: "5.1", ref: "NR-17.7.1 / NR-12.9", text: "O trabalho em máquinas e equipamentos atende integralmente aos aspectos ergonômicos previstos no Capítulo 12.9 da NR-12 e na NR-17?", tip: "Inspeção de conformidade NR-12 no inventário de máquinas." },
+          { code: "5.2", ref: "NR-17.7.2 / NR-12.9.2", text: "Os componentes das máquinas (telas, monitores, sinais e comandos) fornecem interação clara e precisa, reduzindo erro de interpretação?", tip: "Avaliação da ergonomia cognitiva da interface homem-máquina (IHM)." },
+          { code: "5.3", ref: "NR-17.7.2.1", text: "Os painéis de controle e comandos das máquinas possuem localização e posicionamento que facilitam o alcance fácil, seguro e a visibilidade direta?", tip: "Verificação de altura, distância e ângulo de visão dos painéis." },
+          { code: "5.4", ref: "NR-17.7.3 / 17.7.3.1", text: "Os equipamentos com terminais de vídeo permitem ajustes de distância e mobilidade para eliminar reflexos e proporcionar ângulos visuais corretos?", tip: "Presença de suportes articulados de monitor e difusores luminosos." },
+          { code: "5.5", ref: "NR-17.7.3.2", text: "No uso não eventual de computadores portáteis (laptops), são fornecidos dispositivos de adaptação (suporte de tela, teclado e mouse externos)?", tip: "Kit de periféricos fornecido no presencial ou teletrabalho." },
+          { code: "5.6", ref: "NR-17.7.4", text: "Ferramentas manuais e equipamentos cujo peso comprometa a saúde possuem dispositivos de sustentação (balancins/suspensores) ou medidas equivalentes?", tip: "Instalação de braços articulados e balancins de mola." },
+          { code: "5.7", ref: "NR-17.7.5", text: "A concepção das ferramentas manuais garante facilidade de manuseio e previne compressão da palma da mão ou dos dedos contra arestas/quinas vivas?", tip: "Exame físico dos cabos de alicates, tesouras e ferramentas pneumáticas." },
+          { code: "5.8", ref: "NR-17.7.6", text: "As ferramentas manuais são selecionadas de forma que o tipo, formato e textura da empunhadura sejam adequados à tarefa e ao uso eventual de luvas?", tip: "Testes práticos de pega e atrito com as luvas de EPI." }
+        ]
+      },
+      {
+        id: 6,
+        title: "Condições Ambientais de Conforto",
+        ref: "NR-17.8",
+        desc: "Iluminação (NHO-11), ruído de fundo (até 65 dB(A)), temperatura de conforto (18 ºC a 25 ºC) e velocidade do ar.",
+        items: [
+          { code: "6.1", ref: "NR-17.8.1", text: "Todos os locais de trabalho possuem iluminação natural ou artificial, geral ou suplementar, apropriada à natureza das atividades realizadas?", tip: "Inspeção do sistema de iluminação por posto de trabalho." },
+          { code: "6.2", ref: "NR-17.8.2", text: "O projeto de iluminação elimina a ocorrência de ofuscamento, reflexos incômodos no campo visual, sombras projetadas ou contrastes excessivos?", tip: "Avaliação visual e medição de luminância nas bancadas/telas." },
+          { code: "6.3", ref: "NR-17.8.3", text: "Os níveis mínimos de iluminamento em ambientes internos atendem aos valores fixados pela Norma de Higiene Ocupacional nº 11 (NHO 11 da Fundacentro)?", tip: "Laudo de luximetria conforme NHO 11 (2018)." },
+          { code: "6.4", ref: "NR-17.8.4.1", text: "Em ambientes internos com atividade intelectual e atenção constantes, são adotadas medidas de controle de ruído de fundo para conforto acústico?", tip: "Laudo de avaliação acústica e tratamento fonoabsorvente." },
+          { code: "6.5", ref: "NR-17.8.4.1.2", text: "O nível de ruído de fundo aceitável para conforto acústico obedece a normas técnicas ou mantém-se no limite máximo de 65 dB(A)?", tip: "Medição com decibelímetro na escala dB(A) resposta Slow." },
+          { code: "6.6", ref: "NR-17.8.4.2", text: "Nos ambientes de trabalho climatizados, a temperatura do ar é mantida na faixa de conforto térmico entre 18 ºC e 25 ºC?", tip: "Medições com termo-higrômetro calibrado durante o expediente." },
+          { code: "6.7", ref: "NR-17.8.4.2.1", text: "São implementadas medidas de controle da ventilação para minimizar a incidência de correntes de ar frias diretamente sobre os trabalhadores?", tip: "Verificação de defletores e velocidade do ar inferior a 0,75 m/s." }
+        ]
+      },
+      {
+        id: 7,
+        title: "Operadores de Checkout",
+        ref: "NR-17 Anexo I",
+        desc: "Requisitos específicos para comércio varejista/atacadista com sistema de autosserviço e caixas registradoras.",
+        items: [
+          { code: "7.1", ref: 'Anexo I, 3.1 "a"-"e"', text: "O mobiliário do checkout atende às dimensões antropométricas de pelo menos 90% dos operadores, garantindo postura sentada/em pé e apoio lombar ajustável?", tip: "Medição do checkout e regulagens do assento." },
+          { code: "7.2", ref: 'Anexo I, 3.1 "g"', text: "Os checkouts com comprimento igual ou superior a 2,70 m possuem esteira eletromecânica para movimentação das mercadorias?", tip: "Medição do comprimento do móvel e teste do pedal da esteira." },
+          { code: "7.3", ref: 'Anexo I, 3.1 "f"/"h"', text: "Os checkouts dispõem de comunicação direta para acionamento de apoio/supervisão e apoio para os pés independente da cadeira?", tip: "Teste dos intercomunicadores/campainhas e inspeção dos apoios de pé." },
+          { code: "7.4", ref: "Anexo I, 4.1 / 4.4", text: "São adotadas medidas para reduzir o esforço físico na manipulação de mercadorias (balanças niveladas a máx. 45 cm, leitor óptico)?", tip: "Medição da distância da balança e digitação limitada a 8 dígitos." },
+          { code: "7.5", ref: "Anexo I, 4.3", text: "O ensacamento de mercadorias não é incorporado ao ciclo ordinário do operador (mín. 1 ensacador a cada 3 checkouts ativos ou equivalente)?", tip: "Dimensionamento da equipe de ensacadores em horário de pico." },
+          { code: "7.6", ref: "Anexo I, 4.5", text: "É disponibilizado pessoal auxiliar para atendimento de idosos, gestantes e pessoas com deficiência mediante solicitação do operador?", tip: "Registros de chamadas de apoio e presença de fiscal de caixa." },
+          { code: "7.7", ref: "Anexo I, 5.3", text: "É expressamente vedado qualquer sistema de avaliação de desempenho/premiação baseado no número de mercadorias passadas por operador?", tip: "Exame dos acordos coletivos, holerites e critérios de premiação." },
+          { code: "7.8", ref: "Anexo I, 5.4", text: "É vedada a atribuição de tarefas de segurança patrimonial aos operadores de checkout?", tip: "Análise da descrição do cargo e rotina observada." },
+          { code: "7.9", ref: "Anexo I, 6.1 / 6.2", text: "É assegurado uso de crachá com nome/sobrenome escolhido pelo operador, sendo proibido uso de fantasias, adereços ou maquiagens vexatórias?", tip: "Verificação dos modelos de crachá e inexistência de adereços punitivos." },
+          { code: "7.10", ref: "Anexo I, 7.1 / 7.2", text: "Todos os operadores recebem treinamento inicial (mín. 2h até o 30º dia) e reciclagem anual (mín. 2h) durante a jornada?", tip: "Certificados, listas de presença e conteúdo programático." }
+        ]
+      },
+      {
+        id: 8,
+        title: "Teleatendimento e Telemarketing",
+        ref: "NR-17 Anexo II",
+        desc: "Parâmetros para call centers: bancadas, headsets, jornada de 6h, pausas obrigatórias e vigilância epidemiológica.",
+        items: [
+          { code: "8.1", ref: 'Anexo II, 3.1 "a"-"e"', text: "As bancadas possuem regulagem independente entre tela e teclado, profundidade de 75 cm (sem consulta) ou 90 cm (com consulta) e alcance máx. de 65 cm?", tip: "Medição física das bancadas com fita métrica." },
+          { code: "8.2", ref: 'Anexo II, 3.1 "k"', text: "As cadeiras possuem base 5 pés com rodízios, espuma densidade 40–50 kg/m³, encosto ajustável e apoio de braços regulável?", tip: "Laudos das cadeiras (densidade, dimensões e regulagens)." },
+          { code: "8.3", ref: "Anexo II, 4.1 / 4.1.2", text: "São fornecidos gratuitamente conjuntos individuais de headsets higienizados, com controle de volume e proteção contra choques acústicos?", tip: "Ficha de entrega individual e plano de higienização." },
+          { code: "8.4", ref: "Anexo II, 6.3", text: "O tempo de trabalho efetivo em teleatendimento é de no máximo 6h diárias e 36h semanais, incluindo as pausas obrigatórias?", tip: "Registros do ponto eletrônico e escalas de trabalho." },
+          { code: "8.5", ref: "Anexo II, 6.4.1 / 6.4.2", text: "São concedidas 2 pausas contínuas de 10 minutos (fora do posto) e intervalo de 20 minutos para repouso/alimentação?", tip: "Registros de log-off e relatórios de bilhetagem." },
+          { code: "8.6", ref: "Anexo II, 6.4.4", text: "As pausas são registradas em sistema impresso ou eletrônico disponível para fiscalização e com acesso garantido aos operadores?", tip: "Verificação da emissão de relatórios de registro de pausas." },
+          { code: "8.7", ref: "Anexo II, 6.4.5", text: "São garantidas pausas imediatas de acolhimento após episódios de ameaças, abuso verbal ou agressões no atendimento?", tip: "Procedimento de acolhimento pós-agressão e registros no SESMT." },
+          { code: "8.8", ref: "Anexo II, 6.11-6.16", text: "É vedado script rígido, punição por falhas de sistema, obrigatoriedade de informar sobrenome e monitoramento por escuta sem ciência prévia?", tip: "Manuais de atendimento e termo de ciência de escuta." },
+          { code: "8.9", ref: "Anexo II, 6.13", text: "São proibidos métodos causadores de assédio moral, como ranking público de desempenho, competição abusiva e fantasias punitivas?", tip: "Inspeção dos painéis da operação e canal de ética." },
+          { code: "8.10", ref: "Anexo II, 7.1 / 7.1.2", text: "Todos os trabalhadores recebem capacitação inicial de 4h e reciclagem semestral de 4h sobre riscos e saúde osteomuscular/mental/vocal?", tip: "Fichas de treinamento semestral e ata com vistos da CIPA." },
+          { code: "8.11", ref: "Anexo II, 9.2 / 9.3", text: "É mantido programa de vigilância epidemiológica com avaliação da saúde vocal, auditiva, visual e osteomuscular, com emissão de CAT nos casos suspeitos?", tip: "Relatórios estatísticos do PCMSO, fonoaudiologia e CATs." },
+          { code: "8.12", ref: "Anexo II, 5.2 / 8.3", text: "O ambiente atende aos parâmetros de climatização (PMOC / RE 09 ANVISA), ruído confortável e área de descanso equipada?", tip: "PMOC do ar-condicionado e vistoria da área de descanso." }
+        ]
+      },
+      {
+        id: 9,
+        title: "Requisitos Ergonômicos de Outras NRs",
+        ref: "NR-06 a NR-38",
+        desc: "Integração das exigências ergonômicas setoriais previstas em outras Normas Regulamentadoras do MTE.",
+        items: [
+          { code: "9.1", ref: "NR-06.5.1.1", text: "EPIs Ergonômicos (NR-06): Os EPIs fornecidos consideram conforto, adaptação ao biotipo e ausência de restrições severas de mobilidade?", tip: "CAs e avaliação de conforto nos testes de uso." },
+          { code: "9.2", ref: "NR-10.4.10", text: "Instalações Elétricas (NR-10): Os projetos garantem iluminação adequada e posições de trabalho seguras e confortáveis conforme NR-17?", tip: "Memorial descritivo e iluminação de quadros/painéis." },
+          { code: "9.3", ref: "NR-12.9 / 12.4", text: "Máquinas e Segurança (NR-12): Comandos protegidos contra acionamento involuntário, baixa força de operação e assentos ajustáveis?", tip: "Laudo de apreciação de riscos NR-12." },
+          { code: "9.4", ref: "NR-18.16.3", text: "Construção Civil (NR-18): Levantamento de cargas obedece à NR-17 e cabines pesadas possuem proteção acústica, térmica e assento ergonômico?", tip: "Inspeção de cabines no canteiro e controle de cargas." },
+          { code: "9.5", ref: "NR-22.12.45", text: "Mineração (NR-22): Hastes para abatimento de choco compatíveis (peso/comprimento) e cabines com conforto térmico/acústico?", tip: "Especificação das hastes e laudos das cabines." },
+          { code: "9.6", ref: "NR-24.1 / 24.5", text: "Instalações Sanitárias e Conforto (NR-24): Refeitórios, locais de descanso e sanitários possuem assentos laváveis, água potável e dimensões compatíveis?", tip: "Inspeção predial das áreas de vivência." },
+          { code: "9.7", ref: "NR-31.8 / 31.12", text: "Trabalho Rural (NR-31): Tratores e colheitadeiras com assentos com amortecimento de vibrações e abrigos com assentos no campo?", tip: "Vistoria da frota agrícola e áreas de vivência móveis." },
+          { code: "9.8", ref: "NR-32.2 / 32.4", text: "Serviços de Saúde (NR-32): Dispositivos mecânicos/auxiliares (macas elétricas, pranchas, guinchos) para transferência de pacientes?", tip: "Inventário de equipamentos e treinamento de biomecânica." },
+          { code: "9.9", ref: "NR-35.4.1.1", text: "Trabalho em Altura (NR-35): A Análise de Risco (AR) considera o conforto ergonômico dos cintos paraquedistas e sistemas de acesso?", tip: "Fichas de AR e seleção de cinturões acolchoados." },
+          { code: "9.10", ref: "NR-36.2 / 36.8 / 36.14", text: "Frigoríficos e Abate (NR-36): Estrados para regulagem de altura, facas ergonômicas com afiação e pausas térmicas/psicofisiológicas?", tip: "Monitoramento das pausas e estrados laváveis." },
+          { code: "9.11", ref: "NR-37.18.5.2", text: "Plataformas de Petróleo (NR-37): Salas de controle, cabines e organização offshore atendem aos requisitos ergonômicos da NR-17?", tip: "Laudos de ergonomia das salas de controle (SCC)." },
+          { code: "9.12", ref: "NR-38.3 / 38.6", text: "Limpeza Urbana (NR-38): Limitação de peso de sacos, velocidade controlada e estribos ergonômicos seguros nos caminhões de coleta?", tip: "Inspeção dos caminhões coletores e rotas." }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       GUIAS VISUAIS EM SVG INLINE (Antropometria, Mobiliário, Posturas)
+       ===================================================================== */
+    const SVG_GUIDES = {
+      mobiliario: {
+        title: "Guias Visuais SVG: Postura Sentada, Mobiliário & Zonas de Alcance (NR-17.6)",
+        html: `
+          <div class="svg-grid-2">
+            <figure class="svg-figure">
+              <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Postura sentada ergonômica">
+                <!-- Piso -->
+                <line x1="20" y1="195" x2="340" y2="195" stroke="#9ca3af" stroke-width="2"/>
+                <!-- Mesa -->
+                <rect x="195" y="102" width="115" height="8" rx="3" fill="#374151"/>
+                <rect x="295" y="110" width="8" height="85" fill="#6b7280"/>
+                <!-- Monitor -->
+                <rect x="250" y="52" width="8" height="40" rx="2" fill="#1f2937"/>
+                <rect x="242" y="92" width="24" height="10" rx="2" fill="#4b5563"/>
+                <line x1="125" y1="58" x2="248" y2="58" stroke="#eab308" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="180" y="50" font-size="9" fill="#a16207" font-weight="bold">Linha dos olhos</text>
+                <!-- Cadeira -->
+                <rect x="92" y="132" width="60" height="10" rx="5" fill="#4b5563"/>
+                <path d="M95 132 L88 78 Q87 72 93 72 L99 72 Q103 72 103 78 L106 132 Z" fill="#6b7280"/>
+                <rect x="118" y="142" width="8" height="42" fill="#374151"/>
+                <line x1="95" y1="184" x2="148" y2="184" stroke="#374151" stroke-width="4" stroke-linecap="round"/>
+                <!-- Pessoa (silhueta técnica) -->
+                <circle cx="118" cy="58" r="14" fill="#eab308" opacity="0.9"/>
+                <line x1="115" y1="72" x2="115" y2="128" stroke="#1f2937" stroke-width="10" stroke-linecap="round"/>
+                <!-- Braço e antebraço 90° -->
+                <line x1="118" y1="84" x2="142" y2="110" stroke="#374151" stroke-width="7" stroke-linecap="round"/>
+                <line x1="142" y1="110" x2="208" y2="104" stroke="#374151" stroke-width="7" stroke-linecap="round"/>
+                <!-- Pernas 90° -->
+                <line x1="115" y1="128" x2="175" y2="128" stroke="#1f2937" stroke-width="9" stroke-linecap="round"/>
+                <line x1="175" y1="128" x2="178" y2="188" stroke="#1f2937" stroke-width="9" stroke-linecap="round"/>
+                <!-- Apoio de pés -->
+                <polygon points="168,195 215,195 210,185 178,188" fill="#eab308"/>
+                <!-- Ângulos 90° -->
+                <path d="M134 100 L146 100 L146 112" fill="none" stroke="#eab308" stroke-width="1.5"/>
+                <text x="148" y="96" font-size="9" fill="#1f2937" font-weight="bold">90°–110°</text>
+                <text x="186" y="138" font-size="9" fill="#1f2937" font-weight="bold">90°</text>
+                <text x="20" y="110" font-size="8.5" fill="#4b5563">Apoio lombar</text>
+                <text x="20" y="148" font-size="8.5" fill="#4b5563">Borda arredondada</text>
+                <text x="218" y="191" font-size="8.5" fill="#a16207" font-weight="bold">Apoio de pés</text>
+              </svg>
+              <figcaption><strong>Postura Sentada Ideal:</strong> Topo da tela na linha dos olhos, cotovelos e joelhos ~90°, apoio lombar e pés apoiados.</figcaption>
+            </figure>
+
+            <figure class="svg-figure">
+              <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zonas de alcance na mesa">
+                <!-- Mesa vista superior -->
+                <rect x="30" y="25" width="300" height="150" rx="10" fill="#e5e7eb" stroke="#9ca3af" stroke-width="2"/>
+                <!-- Zona Secundária (alcance máximo ~60cm) -->
+                <path d="M60 175 A 120 120 0 0 1 300 175 Z" fill="#fef08a" stroke="#eab308" stroke-width="2" stroke-dasharray="5 3"/>
+                <!-- Zona Primária (alcance fácil ~35cm) -->
+                <path d="M110 175 A 70 70 0 0 1 250 175 Z" fill="#ffffff" stroke="#374151" stroke-width="2"/>
+                <!-- Operador -->
+                <circle cx="180" cy="196" r="14" fill="#1f2937"/>
+                <text x="180" y="145" text-anchor="middle" font-size="10" fill="#111827" font-weight="bold">Alcance Fácil</text>
+                <text x="180" y="158" text-anchor="middle" font-size="8.5" fill="#4b5563">Teclado / Mouse (~35 cm)</text>
+                <text x="180" y="88" text-anchor="middle" font-size="10" fill="#854d0e" font-weight="bold">Alcance Secundário</text>
+                <text x="180" y="101" text-anchor="middle" font-size="8.5" fill="#854d0e">Telefone / Documentos (~60 cm)</text>
+                <text x="180" y="46" text-anchor="middle" font-size="9" fill="#4b5563" font-weight="bold">Zona Ocasional / Monitor</text>
+              </svg>
+              <figcaption><strong>Antropometria e Alcance (NR-17.6.3):</strong> Itens de uso contínuo na zona primária; ocasionais na secundária.</figcaption>
+            </figure>
+          </div>
+        `
+      },
+      cargas: {
+        title: "Guia Visual SVG: Levantamento Seguro & Limite Horizontal de 60 cm (NR-17.5)",
+        html: `
+          <div class="svg-grid-2">
+            <figure class="svg-figure">
+              <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Limite horizontal de pega de carga">
+                <line x1="20" y1="185" x2="340" y2="185" stroke="#9ca3af" stroke-width="2"/>
+                <!-- Faixa segura vertical -->
+                <rect x="135" y="65" width="120" height="75" fill="#dcfce7" opacity="0.7" stroke="#10b981" stroke-dasharray="4 3"/>
+                <text x="195" y="80" text-anchor="middle" font-size="8.5" fill="#065f46" font-weight="bold">Zona segura (joelhos–ombros)</text>
+                <!-- Pessoa em pé -->
+                <circle cx="110" cy="48" r="13" fill="#eab308"/>
+                <line x1="110" y1="61" x2="110" y2="122" stroke="#1f2937" stroke-width="11" stroke-linecap="round"/>
+                <line x1="110" y1="122" x2="110" y2="182" stroke="#1f2937" stroke-width="10" stroke-linecap="round"/>
+                <!-- Braços pegando carga perto -->
+                <line x1="110" y1="78" x2="155" y2="108" stroke="#374151" stroke-width="7" stroke-linecap="round"/>
+                <rect x="150" y="96" width="38" height="34" rx="4" fill="#374151"/>
+                <text x="169" y="116" text-anchor="middle" font-size="8" fill="#fff" font-weight="bold">CARGA</text>
+                <!-- Cota 60cm -->
+                <line x1="110" y1="158" x2="255" y2="158" stroke="#dc2626" stroke-width="2"/>
+                <line x1="110" y1="152" x2="110" y2="164" stroke="#dc2626" stroke-width="2"/>
+                <line x1="255" y1="152" x2="255" y2="164" stroke="#dc2626" stroke-width="2"/>
+                <text x="182" y="172" text-anchor="middle" font-size="9.5" fill="#991b1b" font-weight="bold">Alcance máx. permitido: 60 cm</text>
+                <!-- Carga proibida além de 60cm -->
+                <rect x="268" y="102" width="36" height="32" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-dasharray="3 2"/>
+                <text x="286" y="121" text-anchor="middle" font-size="11" fill="#991b1b" font-weight="bold">✕</text>
+              </svg>
+              <figcaption><strong>NR-17.5.2.1:</strong> Proibido levantamento não eventual com alcance horizontal superior a 60 cm do corpo.</figcaption>
+            </figure>
+            <figure class="svg-figure">
+              <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Postura neutra vs flexão de tronco">
+                <line x1="20" y1="185" x2="340" y2="185" stroke="#9ca3af" stroke-width="2"/>
+                <!-- Correto (esq) -->
+                <text x="95" y="26" text-anchor="middle" font-size="10" fill="#065f46" font-weight="bold">✔ Correto (coluna neutra)</text>
+                <circle cx="88" cy="70" r="11" fill="#10b981"/>
+                <line x1="86" y1="81" x2="72" y2="128" stroke="#1f2937" stroke-width="10" stroke-linecap="round"/>
+                <line x1="72" y1="128" x2="108" y2="152" stroke="#1f2937" stroke-width="8" stroke-linecap="round"/>
+                <line x1="108" y1="152" x2="98" y2="182" stroke="#1f2937" stroke-width="8" stroke-linecap="round"/>
+                <rect x="114" y="135" width="32" height="28" rx="4" fill="#eab308"/>
+                <!-- Incorreto (dir) -->
+                <text x="260" y="26" text-anchor="middle" font-size="10" fill="#991b1b" font-weight="bold">✕ Evitar (flexão de coluna)</text>
+                <circle cx="292" cy="96" r="11" fill="#ef4444"/>
+                <path d="M235 122 Q265 92 288 100" fill="none" stroke="#1f2937" stroke-width="10" stroke-linecap="round"/>
+                <line x1="235" y1="122" x2="235" y2="182" stroke="#1f2937" stroke-width="9" stroke-linecap="round"/>
+                <line x1="280" y1="104" x2="288" y2="146" stroke="#374151" stroke-width="6" stroke-linecap="round"/>
+                <rect x="275" y="148" width="32" height="28" rx="4" fill="#fecaca" stroke="#ef4444"/>
+              </svg>
+              <figcaption><strong>Biomecânica Segura:</strong> Aproxime a carga do corpo, flexione os joelhos e mantenha a coluna neutra.</figcaption>
+            </figure>
+          </div>
+        `
+      },
+      alternancia: {
+        title: "Guia Visual SVG: Alternância Postural Sentado vs. Em Pé (NR-17.4.5 / 17.6.2)",
+        html: `
+          <div class="svg-figure" style="max-width:520px; margin:0 auto;">
+            <svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alternância postural">
+              <line x1="15" y1="170" x2="405" y2="170" stroke="#9ca3af" stroke-width="2"/>
+              <!-- Posto em pé com recuo para pés -->
+              <rect x="115" y="95" width="75" height="8" rx="2" fill="#374151"/>
+              <rect x="175" y="103" width="15" height="67" fill="#6b7280"/>
+              <rect x="150" y="152" width="25" height="18" fill="#fef08a" stroke="#eab308"/>
+              <text x="148" y="145" text-anchor="middle" font-size="8" fill="#854d0e" font-weight="bold">Recuo pés</text>
+              <circle cx="88" cy="42" r="11" fill="#eab308"/>
+              <line x1="88" y1="53" x2="88" y2="112" stroke="#1f2937" stroke-width="10" stroke-linecap="round"/>
+              <line x1="88" y1="112" x2="88" y2="167" stroke="#1f2937" stroke-width="9" stroke-linecap="round"/>
+              <line x1="88" y1="68" x2="128" y2="92" stroke="#374151" stroke-width="6" stroke-linecap="round"/>
+              <!-- Seta alternância -->
+              <path d="M210 92 L245 92" stroke="#eab308" stroke-width="3" marker-end="url(#arrow)"/>
+              <text x="227" y="83" text-anchor="middle" font-size="8.5" fill="#a16207" font-weight="bold">Alternar</text>
+              <!-- Posto semi-sentado / descanso -->
+              <rect x="330" y="95" width="60" height="8" rx="2" fill="#374151"/>
+              <rect x="380" y="103" width="10" height="67" fill="#6b7280"/>
+              <circle cx="290" cy="56" r="11" fill="#eab308"/>
+              <line x1="290" y1="67" x2="290" y2="118" stroke="#1f2937" stroke-width="10" stroke-linecap="round"/>
+              <line x1="290" y1="118" x2="318" y2="132" stroke="#1f2937" stroke-width="8" stroke-linecap="round"/>
+              <line x1="318" y1="132" x2="318" y2="167" stroke="#1f2937" stroke-width="8" stroke-linecap="round"/>
+              <line x1="290" y1="80" x2="338" y2="92" stroke="#374151" stroke-width="6" stroke-linecap="round"/>
+              <!-- Banqueta alta -->
+              <rect x="274" y="118" width="32" height="7" rx="3" fill="#4b5563"/>
+              <line x1="290" y1="125" x2="290" y2="170" stroke="#6b7280" stroke-width="4"/>
+              <line x1="276" y1="150" x2="310" y2="150" stroke="#eab308" stroke-width="3"/>
+            </svg>
+            <figcaption><strong>Alternância Postural:</strong> Bancadas com espaço livre na base (recuo) e assentos próximos para pausas e variação muscular.</figcaption>
+          </div>
+        `
+      }
+    };
+
+    /* =====================================================================
+       ESTADO DA APLICAÇÃO & LOCALSTORAGE
+       ===================================================================== */
+    const STORAGE_KEY = "nr17_checklist_thiago_moreno_v1";
+
+    let state = {
+      meta: {
+        empresa: "",
+        cnpj: "",
+        setor: "",
+        resp: "",
+        data: new Date().toISOString().split("T")[0],
+        tipo: "Avaliação Ergonômica Preliminar (AEP)"
+      },
+      activeModules: [1, 2, 3, 4, 5, 6], // Padrão generalista (sem anexos específicos até ativar)
+      duplicates: {}, // { "3.5": ["3.5-b", "3.5-c"] }
+      answers: {} // { "1.1": { status: "C"|"PC"|"NC"|"PER"|"NA", p:2, s:2, g:3, u:3, t:3, source:"", obs:"", acao:"", perType:"" } }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            meta: { ...state.meta, ...(parsed.meta || {}) },
+            activeModules: Array.isArray(parsed.activeModules) ? parsed.activeModules : state.activeModules,
+            duplicates: parsed.duplicates || {},
+            answers: parsed.answers || {}
+          };
+        }
+      } catch (e) {
+        console.warn("Erro ao carregar localStorage:", e);
+      }
+    }
+
+    // Retorna todas as instâncias de um item base (original + duplicações)
+    function getCategoryInstances(cat) {
+      const list = [];
+      cat.items.forEach(it => {
+        list.push({ ...it, instanceCode: it.code, baseCode: it.code, isDup: false });
+        const dups = state.duplicates[it.code] || [];
+        dups.forEach((dupCode, idx) => {
+          list.push({
+            ...it,
+            instanceCode: dupCode,
+            baseCode: it.code,
+            isDup: true,
+            dupIndex: idx + 2
+          });
+        });
+      });
+      return list;
+    }
+
+    function duplicateItem(baseCode) {
+      if (!state.duplicates[baseCode]) state.duplicates[baseCode] = [];
+      const existing = state.duplicates[baseCode];
+      const letters = "bcdefghijklmnopqrstuvwxyz";
+      let nextCode = "";
+      for (let i = 0; i < letters.length; i++) {
+        const candidate = `${baseCode}-${letters[i]}`;
+        if (!existing.includes(candidate)) {
+          nextCode = candidate;
+          break;
+        }
+      }
+      if (!nextCode) nextCode = `${baseCode}-c${existing.length + 2}`;
+      existing.push(nextCode);
+      state.answers[nextCode] = {
+        status: "",
+        p: 2, s: 2, g: 3, u: 3, t: 3,
+        source: "", obs: "", acao: "", perType: "Requer AET"
+      };
+      persistState();
+      renderChecklist();
+      updateLiveMetrics();
+      showToast(`Circunstância duplicada: ${nextCode}`);
+    }
+
+    function removeDuplicate(baseCode, instanceCode) {
+      if (!state.duplicates[baseCode]) return;
+      state.duplicates[baseCode] = state.duplicates[baseCode].filter(c => c !== instanceCode);
+      delete state.answers[instanceCode];
+      persistState();
+      renderChecklist();
+      updateLiveMetrics();
+      showToast(`Item ${instanceCode} removido.`);
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Erro ao salvar localStorage:", e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    /* =====================================================================
+       INICIALIZAÇÃO & RENDERIZAÇÃO
+       ===================================================================== */
+    function init() {
+      loadState();
+      // Preenche campos de meta
+      document.getElementById("meta-empresa").value = state.meta.empresa || "";
+      document.getElementById("meta-cnpj").value = state.meta.cnpj || "";
+      document.getElementById("meta-setor").value = state.meta.setor || "";
+      document.getElementById("meta-resp").value = state.meta.resp || "";
+      document.getElementById("meta-data").value = state.meta.data || new Date().toISOString().split("T")[0];
+      document.getElementById("meta-tipo").value = state.meta.tipo || "Avaliação Ergonômica Preliminar (AEP)";
+
+      renderTriage();
+      renderChecklist();
+      updateLiveMetrics();
+    }
+
+    function saveMeta() {
+      state.meta.empresa = document.getElementById("meta-empresa").value;
+      state.meta.cnpj = document.getElementById("meta-cnpj").value;
+      state.meta.setor = document.getElementById("meta-setor").value;
+      state.meta.resp = document.getElementById("meta-resp").value;
+      state.meta.data = document.getElementById("meta-data").value;
+      state.meta.tipo = document.getElementById("meta-tipo").value;
+      persistState();
+    }
+
+    function renderTriage() {
+      const wrap = document.getElementById("triage-container");
+      wrap.innerHTML = CATEGORIES.map(cat => {
+        const active = state.activeModules.includes(cat.id);
+        return `
+          <label class="triage-item ${active ? 'active' : ''}">
+            <input type="checkbox" ${active ? 'checked' : ''} onchange="toggleModule(${cat.id}, this.checked)" />
+            <div class="triage-text">
+              <strong>${cat.id}. ${cat.title}</strong>
+              <span>${cat.ref} • ${cat.items.length} itens ${cat.recommended ? '(Recomendada)' : ''}</span>
+            </div>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function toggleModule(id, checked) {
+      if (checked && !state.activeModules.includes(id)) {
+        state.activeModules.push(id);
+        state.activeModules.sort((a, b) => a - b);
+      } else if (!checked) {
+        state.activeModules = state.activeModules.filter(x => x !== id);
+      }
+      persistState();
+      renderTriage();
+      renderChecklist();
+      updateLiveMetrics();
+    }
+
+    function toggleAllModules(all) {
+      state.activeModules = all ? CATEGORIES.map(c => c.id) : [1];
+      persistState();
+      renderTriage();
+      renderChecklist();
+      updateLiveMetrics();
+    }
+
+    function getAnswer(code) {
+      if (!state.answers[code]) {
+        state.answers[code] = { status: "", p: 2, s: 2, g: 3, u: 3, t: 3, source: "", obs: "", acao: "", perType: "Requer AET" };
+      }
+      return state.answers[code];
+    }
+
+    function classifyRisk(score) {
+      if (score <= 4) return { label: "Baixo", cls: "risk-baixo" };
+      if (score <= 9) return { label: "Moderado", cls: "risk-moderado" };
+      if (score <= 16) return { label: "Alto", cls: "risk-alto" };
+      return { label: "Crítico", cls: "risk-critico" };
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById("checklist-container");
+      const activeCats = CATEGORIES.filter(c => state.activeModules.includes(c.id));
+
+      if (activeCats.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center; color:var(--gray-500);">Nenhum módulo selecionado na triagem acima. Marque ao menos uma categoria para iniciar a verificação.</div>`;
+        return;
+      }
+
+      container.innerHTML = activeCats.map(cat => {
+        const instances = getCategoryInstances(cat);
+        const answeredCount = instances.filter(it => state.answers[it.instanceCode]?.status).length;
+        const guideHtml = cat.guide && SVG_GUIDES[cat.guide] ? `
+          <div class="svg-guide-box">
+            <button type="button" class="svg-guide-toggle" onclick="toggleGuide('guide-${cat.id}')">
+              <span>${SVG_GUIDES[cat.guide].title}</span>
+              <span style="font-size:0.76rem; color:var(--yellow-700);">Expandir / Recolher ▾</span>
+            </button>
+            <div class="svg-guide-content" id="guide-${cat.id}">
+              ${SVG_GUIDES[cat.guide].html}
+            </div>
+          </div>
+        ` : "";
+
+        const itemsHtml = instances.map(it => {
+          const code = it.instanceCode;
+          const ans = getAnswer(code);
+          const st = ans.status || "";
+          const riskScore = (Number(ans.p) || 1) * (Number(ans.s) || 1);
+          const riskInfo = classifyRisk(riskScore);
+          const gutScore = (Number(ans.g) || 1) * (Number(ans.u) || 1) * (Number(ans.t) || 1);
+
+          let detailHtml = "";
+          if (st === "PER") {
+            detailHtml = `
+              <div class="item-detail-panel panel-per">
+                <div class="grid-form">
+                  <div class="field">
+                    <label>Aprofundamento Técnico Necessário (Obrigatório)</label>
+                    <select onchange="updateField('${code}','perType',this.value)">
+                      <option ${ans.perType === 'Requer AET' ? 'selected' : ''}>Requer AET</option>
+                      <option ${ans.perType === 'Requer Ferramenta Ergonômica Específica (ex: REBA, NIOSH, RULA, OWAS, COPSOQ)' ? 'selected' : ''}>Requer Ferramenta Ergonômica Específica (ex: REBA, NIOSH, RULA, OWAS, COPSOQ)</option>
+                      <option ${ans.perType === 'Requer Medição Quantitativa (Luximetria/Ruído/Vibração/Temperatura)' ? 'selected' : ''}>Requer Medição Quantitativa (Luximetria/Ruído/Vibração/Temperatura)</option>
+                      <option ${ans.perType === 'Requer Avaliação Médica/PCMSO' ? 'selected' : ''}>Requer Avaliação Médica/PCMSO</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Observações / Justificativa</label>
+                    <input type="text" value="${escapeAttr(ans.obs)}" placeholder="Descreva o motivo da avaliação pericial..." oninput="updateField('${code}','obs',this.value)" />
+                  </div>
+                </div>
+              </div>
+            `;
+          } else if (st === "PC" || st === "NC") {
+            detailHtml = `
+              <div class="item-detail-panel panel-risk">
+                <div class="risk-grid">
+                  <div class="risk-box">
+                    <div class="risk-box-title">
+                      <span>Matriz de Risco (P × S)</span>
+                      <span class="risk-tag ${riskInfo.cls}" id="rtag-${code}">${riskScore} — ${riskInfo.label}</span>
+                    </div>
+                    <div class="inline-selects">
+                      <div>
+                        <label>Prob. (1–5)</label>
+                        <select onchange="updateRisk('${code}','p',this.value)">
+                          ${[1,2,3,4,5].map(n => `<option value="${n}" ${Number(ans.p)===n?'selected':''}>${n}</option>`).join("")}
+                        </select>
+                      </div>
+                      <div>
+                        <label>Sev. (1–5)</label>
+                        <select onchange="updateRisk('${code}','s',this.value)">
+                          ${[1,2,3,4,5].map(n => `<option value="${n}" ${Number(ans.s)===n?'selected':''}>${n}</option>`).join("")}
+                        </select>
+                      </div>
+                    </div>
+                    <div class="mini-med-note">* Consulte um médico do trabalho para validar a severidade.</div>
+                  </div>
+                  <div class="risk-box">
+                    <div class="risk-box-title">
+                      <span>Priorização GUT</span>
+                      <span class="risk-tag risk-moderado" id="gtag-${code}">GUT: ${gutScore}</span>
+                    </div>
+                    <div class="inline-selects">
+                      <div>
+                        <label>Grav. (G)</label>
+                        <select onchange="updateRisk('${code}','g',this.value)">
+                          ${[1,2,3,4,5].map(n => `<option value="${n}" ${Number(ans.g)===n?'selected':''}>${n}</option>`).join("")}
+                        </select>
+                      </div>
+                      <div>
+                        <label>Urg. (U)</label>
+                        <select onchange="updateRisk('${code}','u',this.value)">
+                          ${[1,2,3,4,5].map(n => `<option value="${n}" ${Number(ans.u)===n?'selected':''}>${n}</option>`).join("")}
+                        </select>
+                      </div>
+                      <div>
+                        <label>Tend. (T)</label>
+                        <select onchange="updateRisk('${code}','t',this.value)">
+                          ${[1,2,3,4,5].map(n => `<option value="${n}" ${Number(ans.t)===n?'selected':''}>${n}</option>`).join("")}
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="grid-form">
+                  <div class="field">
+                    <label>Observações / Evidências</label>
+                    <input type="text" value="${escapeAttr(ans.obs)}" placeholder="O que foi encontrado em campo?" oninput="updateField('${code}','obs',this.value)" />
+                  </div>
+                  <div class="field">
+                    <label>Ação Corretiva Recomendada</label>
+                    <input type="text" value="${escapeAttr(ans.acao)}" placeholder="Medida preventiva ou corretiva sugerida..." oninput="updateField('${code}','acao',this.value)" />
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="check-item ${st ? 'status-' + st : ''}" id="item-${code}">
+              <div class="item-top">
+                <div class="item-info">
+                  <div class="item-meta">
+                    <span class="item-code">${code}</span>
+                    <span class="item-ref">${it.ref}</span>
+                    ${it.isDup ? `<span class="item-dup-badge">Circunstância ${it.dupIndex}</span>` : ""}
+                    <div class="item-actions">
+                      <button type="button" class="btn-mini" onclick="duplicateItem('${it.baseCode}')" title="Adicionar outra circunstância para este requisito">
+                        + Duplicar item
+                      </button>
+                      ${it.isDup ? `<button type="button" class="btn-mini btn-mini-danger" onclick="removeDuplicate('${it.baseCode}','${code}')" title="Remover esta duplicação">Remover</button>` : ""}
+                    </div>
+                  </div>
+                  <div class="item-text">${it.text}</div>
+                  <div class="item-tip">Evidência sugerida: ${it.tip}</div>
+                </div>
+                <div class="status-group">
+                  <button type="button" class="st-btn ${st==='C'?'active-C':''}" onclick="setStatus('${code}','C')">C • Conforme</button>
+                  <button type="button" class="st-btn ${st==='PC'?'active-PC':''}" onclick="setStatus('${code}','PC')">PC • Parcial</button>
+                  <button type="button" class="st-btn ${st==='NC'?'active-NC':''}" onclick="setStatus('${code}','NC')">NC • Não Conforme</button>
+                  <button type="button" class="st-btn ${st==='PER'?'active-PER':''}" onclick="setStatus('${code}','PER')">PER • Pericialmente</button>
+                  <button type="button" class="st-btn ${st==='NA'?'active-NA':''}" onclick="setStatus('${code}','NA')">N/A</button>
+                </div>
+              </div>
+              <div class="source-field">
+                <label for="src-${code}">Fonte / Circunstância da Exposição</label>
+                <input type="text" id="src-${code}" value="${escapeAttr(ans.source)}" placeholder="Ex.: Posto de triagem manual, esteira 2 — trabalhador realiza flexão de tronco ao recolher caixas no piso" oninput="updateField('${code}','source',this.value)" />
+              </div>
+              ${detailHtml}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <section class="category-section" id="cat-${cat.id}">
+            <div class="category-header">
+              <h2><span class="cat-num">${cat.id}</span> ${cat.title}</h2>
+              <span class="cat-badge">${cat.ref} • ${answeredCount}/${instances.length} respondidos</span>
+            </div>
+            <div class="category-body">
+              <p class="category-desc">${cat.desc}</p>
+              ${guideHtml}
+              ${itemsHtml}
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function toggleGuide(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("open");
+    }
+
+    function setStatus(code, status) {
+      const ans = getAnswer(code);
+      ans.status = (ans.status === status) ? "" : status;
+      persistState();
+      renderChecklist();
+      updateLiveMetrics();
+    }
+
+    function updateField(code, field, value) {
+      const ans = getAnswer(code);
+      ans[field] = value;
+      persistState();
+    }
+
+    function updateRisk(code, field, value) {
+      const ans = getAnswer(code);
+      ans[field] = Number(value);
+      persistState();
+      const riskScore = (Number(ans.p) || 1) * (Number(ans.s) || 1);
+      const riskInfo = classifyRisk(riskScore);
+      const rtag = document.getElementById("rtag-" + code);
+      if (rtag) {
+        rtag.className = "risk-tag " + riskInfo.cls;
+        rtag.textContent = `${riskScore} — ${riskInfo.label}`;
+      }
+      const gutScore = (Number(ans.g) || 1) * (Number(ans.u) || 1) * (Number(ans.t) || 1);
+      const gtag = document.getElementById("gtag-" + code);
+      if (gtag) gtag.textContent = `GUT: ${gutScore}`;
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    /* =====================================================================
+       CÁLCULO DE % DE ADERÊNCIA À NR-17
+       ===================================================================== */
+    function computeMetrics(categoryFilterIds) {
+      let c = 0, pc = 0, nc = 0, per = 0, na = 0;
+      const cats = categoryFilterIds
+        ? CATEGORIES.filter(cat => categoryFilterIds.includes(cat.id))
+        : CATEGORIES.filter(cat => state.activeModules.includes(cat.id));
+
+      cats.forEach(cat => {
+        getCategoryInstances(cat).forEach(it => {
+          const st = state.answers[it.instanceCode]?.status;
+          if (st === "C") c++;
+          else if (st === "PC") pc++;
+          else if (st === "NC") nc++;
+          else if (st === "PER") per++;
+          else if (st === "NA") na++;
+        });
+      });
+
+      // Aplicáveis respondidos (exclui N/A e PER que ainda depende de laudo)
+      const applicableBase = c + pc + nc;
+      const pct = applicableBase > 0 ? Math.round(((c + pc * 0.5) / applicableBase) * 100) : 0;
+
+      let color = "#6b7280";
+      let riskText = "Aguardando respostas";
+      if (applicableBase > 0) {
+        if (pct >= 80) { color = "#10b981"; riskText = "Baixa prob. de problemas"; }
+        else if (pct >= 65) { color = "#eab308"; riskText = "Atenção moderada"; }
+        else if (pct >= 50) { color = "#f97316"; riskText = "Risco elevado"; }
+        else { color = "#ef4444"; riskText = "Alta prob. de problemas"; }
+      }
+
+      return { c, pc, nc, per, na, applicableBase, pct, color, riskText };
+    }
+
+    function updateLiveMetrics() {
+      const m = computeMetrics();
+      document.getElementById("cnt-c").textContent = m.c;
+      document.getElementById("cnt-pc").textContent = m.pc;
+      document.getElementById("cnt-nc").textContent = m.nc;
+      document.getElementById("cnt-per").textContent = m.per;
+      document.getElementById("cnt-na").textContent = m.na;
+
+      const pctEl = document.getElementById("live-pct");
+      const barEl = document.getElementById("live-bar");
+      const lblEl = document.getElementById("live-risk-label");
+
+      pctEl.textContent = m.applicableBase > 0 ? `${m.pct}%` : "—";
+      pctEl.style.color = m.color;
+      pctEl.style.borderColor = m.color;
+      barEl.style.width = `${m.pct}%`;
+      barEl.style.backgroundColor = m.color;
+      lblEl.textContent = m.riskText;
+      lblEl.style.color = m.color;
+    }
+
+    /* =====================================================================
+       BACKUP JSON & LIMPEZA
+       ===================================================================== */
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `checklist-nr17-${(state.meta.empresa || "auditoria").toLowerCase().replace(/\s+/g, "-")}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Arquivo JSON exportado com sucesso!");
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data && data.answers) {
+            state = data;
+            persistState();
+            init();
+            showToast("Dados importados com sucesso!");
+          } else {
+            showToast("Arquivo JSON inválido.");
+          }
+        } catch {
+          showToast("Erro ao ler o arquivo JSON.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function clearAllData() {
+      if (confirm("Tem certeza que deseja limpar todos os dados preenchidos? Essa ação não pode ser desfeita.")) {
+        localStorage.removeItem(STORAGE_KEY);
+        state = {
+          meta: { empresa: "", cnpj: "", setor: "", resp: "", data: new Date().toISOString().split("T")[0], tipo: "Avaliação Ergonômica Preliminar (AEP)" },
+          activeModules: [1, 2, 3, 4, 5, 6],
+          duplicates: {},
+          answers: {}
+        };
+        init();
+        showToast("Dados limpos.");
+      }
+    }
+
+    /* =====================================================================
+       RELATÓRIO FINAL / PDF
+       ===================================================================== */
+    function openReportView() {
+      document.getElementById("app-view").style.display = "none";
+      document.getElementById("sticky-bar").style.display = "none";
+      document.getElementById("report-view").style.display = "block";
+      renderReport();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeReportView() {
+      document.getElementById("report-view").style.display = "none";
+      document.getElementById("app-view").style.display = "block";
+      document.getElementById("sticky-bar").style.display = "block";
+    }
+
+    function getUrgencyLevel(riskScore, gutScore) {
+      if (riskScore >= 15 || gutScore >= 64) return { level: "Alta", label: "Urgência Alta (Imediata / Curto Prazo)", cls: "urg-alta", order: 1 };
+      if (riskScore >= 8 || gutScore >= 27) return { level: "Média", label: "Urgência Média (Médio Prazo)", cls: "urg-media", order: 2 };
+      return { level: "Baixa", label: "Urgência Baixa (Monitoramento / Longo Prazo)", cls: "urg-baixa", order: 3 };
+    }
+
+    function renderReport() {
+      const showNC = document.getElementById("flt-nc").checked;
+      const showPC = document.getElementById("flt-pc").checked;
+      const showPER = document.getElementById("flt-per").checked;
+      const showC = document.getElementById("flt-c").checked;
+      const showNA = document.getElementById("flt-na").checked;
+
+      const m = computeMetrics();
+      const activeCats = CATEGORIES.filter(c => state.activeModules.includes(c.id));
+
+      // Gauge SVG circular
+      const radius = 58;
+      const circ = 2 * Math.PI * radius;
+      const offset = circ - (m.pct / 100) * circ;
+
+      // Barras por categoria
+      const catBarsHtml = activeCats.map(cat => {
+        const cm = computeMetrics([cat.id]);
+        return `
+          <div class="cat-bar-row">
+            <div class="cat-bar-label">
+              <span>${cat.id}. ${cat.title}</span>
+              <span style="color:${cm.color};">${cm.applicableBase > 0 ? cm.pct + '%' : '—'}</span>
+            </div>
+            <div class="progress-track" style="height:8px;">
+              <div class="progress-fill" style="width:${cm.pct}%; background:${cm.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Matriz de Calor 5x5
+      const matrixMap = {};
+      const actionItems = [];
+      const perItems = [];
+      const cItems = [];
+      const naItems = [];
+
+      activeCats.forEach(cat => {
+        getCategoryInstances(cat).forEach(it => {
+          const code = it.instanceCode;
+          const ans = state.answers[code];
+          if (!ans || !ans.status) return;
+          if (ans.status === "PC" || ans.status === "NC") {
+            const p = Number(ans.p) || 1;
+            const s = Number(ans.s) || 1;
+            const g = Number(ans.g) || 1;
+            const u = Number(ans.u) || 1;
+            const t = Number(ans.t) || 1;
+            const key = `${p}x${s}`;
+            if (!matrixMap[key]) matrixMap[key] = [];
+            matrixMap[key].push(code);
+
+            const risk = p * s;
+            const gut = g * u * t;
+            const urg = getUrgencyLevel(risk, gut);
+            actionItems.push({ cat: cat.title, item: { ...it, code }, ans, risk, gut, urg });
+          } else if (ans.status === "PER") {
+            perItems.push({ cat: cat.title, item: { ...it, code }, ans });
+          } else if (ans.status === "C") {
+            cItems.push({ cat: cat.title, item: { ...it, code }, ans });
+          } else if (ans.status === "NA") {
+            naItems.push({ cat: cat.title, item: { ...it, code }, ans });
+          }
+        });
+      });
+
+      actionItems.sort((a, b) => a.urg.order - b.urg.order || b.gut - a.gut || b.risk - a.risk);
+
+      let heatmapRows = "";
+      for (let p = 5; p >= 1; p--) {
+        heatmapRows += `<tr><th>P = ${p}</th>`;
+        for (let s = 1; s <= 5; s++) {
+          const val = p * s;
+          let cls = "hm-green";
+          if (val >= 17) cls = "hm-red";
+          else if (val >= 10) cls = "hm-amber";
+          else if (val >= 5) cls = "hm-yellow";
+          const chips = (matrixMap[`${p}x${s}`] || []).map(c => `<span class="hm-chip">${c}</span>`).join("");
+          heatmapRows += `<td class="hm-cell ${cls}"><span class="hm-score">${val}</span>${chips}</td>`;
+        }
+        heatmapRows += `</tr>`;
+      }
+
+      // Tabela de Plano de Ação (NC / PC filtrados)
+      const filteredActions = actionItems.filter(x => (x.ans.status === "NC" && showNC) || (x.ans.status === "PC" && showPC));
+      const actionTableHtml = filteredActions.length > 0 ? `
+        <h3 class="rep-section-title">Plano de Ação Automático por Nível de Urgência (NC e PC)</h3>
+        <table class="rep-table">
+          <thead>
+            <tr>
+              <th>Item / Ref.</th>
+              <th>Status</th>
+              <th>Requisito, Fonte / Circunstância &amp; Evidência</th>
+              <th>Ação Corretiva</th>
+              <th>P×S / GUT</th>
+              <th>Urgência</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filteredActions.map(x => `
+              <tr>
+                <td><strong>${x.item.code}</strong><br><span style="color:var(--gray-500); font-size:0.7rem;">${x.item.ref}</span></td>
+                <td><span class="counter-pill ${x.ans.status==='NC'?'pill-nc':'pill-pc'}">${x.ans.status}</span></td>
+                <td>
+                  ${x.item.text}
+                  ${x.ans.source ? `<br><strong style="color:var(--gray-700); font-size:0.75rem;">Fonte/Circunstância:</strong> <span style="color:var(--gray-700);">${escapeAttr(x.ans.source)}</span>` : ""}
+                  ${x.ans.obs ? `<br><em style="color:var(--gray-600);">Obs: ${escapeAttr(x.ans.obs)}</em>` : ""}
+                </td>
+                <td>${x.ans.acao ? escapeAttr(x.ans.acao) : "<span style='color:var(--gray-400);'>A definir no PGR</span>"}</td>
+                <td><strong>${x.risk}</strong> / ${x.gut}</td>
+                <td><span class="urgency-badge ${x.urg.cls}">${x.urg.level}</span></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      ` : "";
+
+      const perTableHtml = (showPER && perItems.length > 0) ? `
+        <h3 class="rep-section-title">Itens Pendentes de Avaliação Pericial / Aprofundamento (PER)</h3>
+        <table class="rep-table">
+          <thead><tr><th>Item / Ref.</th><th>Requisito &amp; Fonte/Circunstância</th><th>Aprofundamento Necessário</th><th>Observações</th></tr></thead>
+          <tbody>
+            ${perItems.map(x => `
+              <tr>
+                <td><strong>${x.item.code}</strong><br><span style="color:var(--gray-500); font-size:0.7rem;">${x.item.ref}</span></td>
+                <td>
+                  ${x.item.text}
+                  ${x.ans.source ? `<br><strong style="color:var(--gray-700); font-size:0.75rem;">Fonte/Circunstância:</strong> <span style="color:var(--gray-700);">${escapeAttr(x.ans.source)}</span>` : ""}
+                </td>
+                <td><strong>${x.ans.perType || "Requer AET"}</strong></td>
+                <td>${escapeAttr(x.ans.obs || "—")}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      ` : "";
+
+      const cTableHtml = (showC && cItems.length > 0) ? `
+        <h3 class="rep-section-title">Itens Conformes (C)</h3>
+        <table class="rep-table">
+          <thead><tr><th>Item / Ref.</th><th>Categoria</th><th>Requisito Atendido &amp; Fonte/Circunstância</th></tr></thead>
+          <tbody>
+            ${cItems.map(x => `<tr><td><strong>${x.item.code}</strong> (${x.item.ref})</td><td>${x.cat}</td><td>${x.item.text}${x.ans.source ? `<br><strong style="color:var(--gray-700); font-size:0.75rem;">Fonte/Circunstância:</strong> ${escapeAttr(x.ans.source)}` : ""}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      ` : "";
+
+      const naTableHtml = (showNA && naItems.length > 0) ? `
+        <h3 class="rep-section-title">Itens Não Aplicáveis (N/A)</h3>
+        <table class="rep-table">
+          <thead><tr><th>Item / Ref.</th><th>Categoria</th><th>Requisito</th></tr></thead>
+          <tbody>
+            ${naItems.map(x => `<tr><td><strong>${x.item.code}</strong> (${x.item.ref})</td><td>${x.cat}</td><td>${x.item.text}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      ` : "";
+
+      document.getElementById("report-content").innerHTML = `
+        <div class="rep-header">
+          <div>
+            <h2>Relatório de Conformidade NR-17 — Ergonomia</h2>
+            <p style="font-size:0.84rem; color:var(--gray-600);">Ação gratuita e de código livre — <strong>Prof. Thiago Moreno</strong></p>
+          </div>
+          <div style="text-align:right; font-size:0.8rem; color:var(--gray-500);">
+            Emitido em ${new Date().toLocaleDateString("pt-BR")}<br>Base legal: Portaria MTP nº 423/2021
+          </div>
+        </div>
+
+        <div class="rep-meta-grid">
+          <div><strong>Empresa / Razão Social</strong>${escapeAttr(state.meta.empresa || "Não informado")}</div>
+          <div><strong>CNPJ / Unidade</strong>${escapeAttr(state.meta.cnpj || "Não informado")}</div>
+          <div><strong>Setor / GSE</strong>${escapeAttr(state.meta.setor || "Não informado")}</div>
+          <div><strong>Responsável Técnico</strong>${escapeAttr(state.meta.resp || "Não informado")}</div>
+          <div><strong>Data da Inspeção</strong>${state.meta.data ? new Date(state.meta.data + "T12:00:00").toLocaleDateString("pt-BR") : "—"}</div>
+          <div><strong>Tipo de Ação</strong>${escapeAttr(state.meta.tipo)}</div>
+        </div>
+
+        <div class="rep-dashboard">
+          <div class="gauge-card">
+            <svg width="150" height="150" viewBox="0 0 150 150">
+              <circle cx="75" cy="75" r="${radius}" fill="none" stroke="#e5e7eb" stroke-width="14"/>
+              <circle cx="75" cy="75" r="${radius}" fill="none" stroke="${m.color}" stroke-width="14"
+                stroke-dasharray="${circ}" stroke-dashoffset="${offset}" stroke-linecap="round"
+                transform="rotate(-90 75 75)"/>
+              <text x="75" y="72" text-anchor="middle" font-size="28" font-weight="800" fill="${m.color}">${m.applicableBase > 0 ? m.pct + '%' : '—'}</text>
+              <text x="75" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#4b5563">ADERÊNCIA NR-17</text>
+            </svg>
+            <div style="font-size:0.84rem; font-weight:700; color:${m.color}; margin-top:4px;">${m.riskText}</div>
+            <div class="counters" style="justify-content:center; margin-top:10px;">
+              <span class="counter-pill pill-c">C: ${m.c}</span>
+              <span class="counter-pill pill-pc">PC: ${m.pc}</span>
+              <span class="counter-pill pill-nc">NC: ${m.nc}</span>
+              <span class="counter-pill pill-per">PER: ${m.per}</span>
+              <span class="counter-pill pill-na">N/A: ${m.na}</span>
+            </div>
+          </div>
+
+          <div class="cat-bars-card">
+            <div style="font-size:0.8rem; font-weight:800; color:var(--gray-800); margin-bottom:10px; text-transform:uppercase;">Aderência por Categoria Ativa</div>
+            ${catBarsHtml}
+          </div>
+        </div>
+
+        <h3 class="rep-section-title">Matriz de Risco 5×5 (Probabilidade × Severidade)</h3>
+        <div class="heatmap-wrap">
+          <table class="heatmap">
+            <thead>
+              <tr>
+                <th>Prob. \\ Sev.</th>
+                <th>S = 1 (Leve)</th>
+                <th>S = 2 (Menor)</th>
+                <th>S = 3 (Moderada)</th>
+                <th>S = 4 (Grave)</th>
+                <th>S = 5 (Crítica)</th>
+              </tr>
+            </thead>
+            <tbody>${heatmapRows}</tbody>
+          </table>
+        </div>
+        <div class="medical-notice" style="margin-top:0; margin-bottom:18px;">
+          <div><strong>Nota Técnica sobre Severidade:</strong> Um médico do trabalho sempre deverá ser consultado para auxiliar na indicação e validação da severidade dos riscos ergonômicos à saúde dos trabalhadores.</div>
+        </div>
+
+        ${actionTableHtml}
+        ${perTableHtml}
+        ${cTableHtml}
+        ${naTableHtml}
+
+        <div style="margin-top:28px; padding-top:12px; border-top:1px solid var(--gray-200); text-align:center; font-size:0.78rem; color:var(--gray-500);">
+          Ferramenta gratuita e de código livre — Ação do <strong>Prof. Thiago Moreno</strong> | Em conformidade com a NR-17 (Portaria MTP nº 423/2021).
+        </div>
+      `;
+    }
+
+    init();
+  </script>
+</body>
+</html>
